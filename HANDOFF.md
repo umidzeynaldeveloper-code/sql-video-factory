@@ -33,9 +33,9 @@ Nothing from the owner's real job may appear in frames, narration, captions, tit
 
 Engine for new videos: **v2.1** (`v21/engine.py`, PRODUCTION preset), scripts as `v21/videoNN.py` (copy the structure of `v21/demo_new.py`), QA with `v21/qa.py`. Topic list + production log: `CONTENT_REGISTRY.md`.
 1. ~~57 — execution plans from zero~~ done 2026-11-21 (v2.1.1, YouTube public).
-2. **58 — NULL logic / three-valued logic** (announced at the end of 57).
-3. **long4** (16:9, 10–12 chapters).
-4. Then continue beginner-first topics (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
+**Owner decision 2026-11-22: only LONG videos (16:9, 1920×1080) from now on — no new Shorts.**
+2. **long4 — NULL logic / three-valued logic** (topic announced at the end of 57), 16:9, 10–12 chapters, own horizontal layout.
+3. Then continue beginner-first topics as long videos (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
 After each video: publish to **both** YouTube and Instagram the same day, so Instagram never falls behind.
 After every 5–6 videos: update this file (status + next), commit, and tell the owner to start a new chat.
 

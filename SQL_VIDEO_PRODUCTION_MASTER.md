@@ -39,6 +39,7 @@ Do **without asking**: choose the topic, research, script, storyboard, voice, ti
 Autonomy never authorises: new paid services, new accounts, sharing secrets, or breaking the working pipeline.
 
 ## 3. Content strategy & topic selection
+- **Format decision (owner, 2026-11-22): from now on ONLY long-form videos, 16:9 1920×1080. No new Shorts/Reels** — long videos get more views on the channel. Short-format rules below apply only to already-made videos 1–57.
 Pool: real SQL problems, Oracle internals, query optimisation, indexes & plans, joins & aggregation, transactions/locking/concurrency, PL/SQL, performance tuning, beginner mistakes, advanced SQL, architecture, real-world troubleshooting.
 - Since video 51 the channel line is **beginner-first** (explain to someone with zero experience); alternate with practical/advanced topics when the beginner line has covered the basics of an area.
 - Pick by audience value, not complexity: a great visual of a simple idea beats a complex topic.
