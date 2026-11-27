@@ -59,7 +59,9 @@ K10 = "/home/claude/tts2/kokoro-multi-lang-v1_0"
 EXTRA_LEX = "/home/claude/tts2/lexicon-extra-en.txt"
 _BASE = None; _EXTRA = {}; _TTS = {"obj": None, "n": -1}
 VOICELESS = set("ptkfθ"); SIBIL = set("szʃʒʧʤ")
-MANUAL = {"gps": "ʤ ˌ i p ˌ i ˈ ɛ s"}
+MANUAL = {"gps": "ʤ ˌ i p ˌ i ˈ ɛ s", "subquery": "s ˈ ʌ b k w ˌ ɪ ɹ i", "subqueries": "s ˈ ʌ b k w ˌ ɪ ɹ i z",
+          # example names used on screen (Azerbaijani)
+          "rauf": "ɹ ɑ ˈ u f", "leyla": "l ˈ A l ə", "sara": "s ˈ ɑ ɹ ə"}
 
 
 def _base():
@@ -143,7 +145,9 @@ class KokoroProvider:
 
     def key(self):
         k = dict(p="kokoro", sid=self.sid, speed=self.speed, model=self.model)
-        if self.oov: k["lex"] = "oov1"            # different audio than v2.1.0 -> separate cache entries
+        if self.oov:                              # different audio than v2.1.0 -> separate cache entries;
+            import hashlib                        # MANUAL changes invalidate the cache too
+            k["lex"] = "oov1-" + hashlib.md5(repr(sorted(MANUAL.items())).encode()).hexdigest()[:6]
         return k
 
     def synth(self, text, wav):

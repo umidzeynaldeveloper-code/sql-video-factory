@@ -155,9 +155,9 @@ class G21(S.G):
 
 # ------------------------------------------------------------------ new primitives
 def table3d(g, x, y, head, rows, cw, rh=64, a=1.0, fs=30, col=CYAN, depth=14, lift=None, hl=(), ra=None, name=None, gap=8,
-            hlcol=YEL, dim=(), scan=None):
+            hlcol=YEL, dim=(), scan=None, ccol=None):
     """2.5D table: every cell is an extruded slab with a lit top edge. lift(i)->0..1 raises a row towards the viewer.
-    scan: float row position of a scanning light bar (None = off). Returns S.Tb (same rect API as v2 table)."""
+    scan: float row position of a scanning light bar (None = off). ccol(i, c) -> text colour override. Returns S.Tb (same rect API as v2 table)."""
     tb = S.Tb(x, y, cw, rh, len(rows), gap); d = g.d
     if a <= 0: return tb
     if name: S.tx(g, x + 4, y - 18, name, S.MB(fs - 2), col, a, "ls")
@@ -180,7 +180,7 @@ def table3d(g, x, y, head, rows, cw, rh=64, a=1.0, fs=30, col=CYAN, depth=14, li
         up = 12 * (lift(i) if lift else 0.0); h = i in hl or up > 2
         for c, v in enumerate(row):
             r = slab(tb.cell(i, c), mix(hlcol, .2, CARD) if h else CARD, mix(hlcol if h else col, .28, (6, 9, 20)), hlcol if h else mix(col, .35, CARD), al, up)
-            S.tx(g, r[0] + 16, (r[1] + r[3]) / 2, str(v), S.fit(str(v), S.MB, fs, cw[c] - 24), hlcol if h else WHITE, al, "lm")
+            S.tx(g, r[0] + 16, (r[1] + r[3]) / 2, str(v), S.fit(str(v), S.MB, fs, cw[c] - 24), (ccol(i, c) if ccol else None) or (hlcol if h else WHITE), al, "lm")
         if h and up > 2: g.glow(tb.row(i), hlcol, al * min(1, up / 12) * .7)
     if scan is not None and 0 <= scan <= len(rows):
         y_ = tb.y + (scan + 1) * rh; bx = tb.box
