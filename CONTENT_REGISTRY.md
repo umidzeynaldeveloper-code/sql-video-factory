@@ -62,8 +62,9 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | 54 | subqueries & NOT IN NULL trap | short 9:16 | v2 | published | scheduled (IG native, Nov 16-22) |
 | 55 | COMMIT / ROLLBACK | short 9:16 | v2 | published | scheduled (IG native, Nov 16-22) |
 | 56 | indexes from zero | short 9:16 | v2 | published | scheduled (IG native, Nov 16-22) |
-| 57 | execution plans from zero (beginner angle; 6 & 29 were advanced) | short 9:16 | v2.1 | published (youtube.com/shorts/8ASy_q1y8k4) | **pending** — instagram.com blocked on the network used 2026-11-21 |
+| 57 | execution plans from zero (beginner angle; 6 & 29 were advanced) | short 9:16 | v2.1 | published (youtube.com/shorts/8ASy_q1y8k4) | scheduled (IG native, 2026-11-28 20:00) |
 | long4 | NULL logic from zero (three-valued logic, IS NULL, NOT IN trap, NVL/COALESCE, aggregates, '' = NULL, NULLS FIRST/LAST) | long 16:9 | v2.1.1 | published (youtu.be/Cvnrs0rWjt0) | — (long videos are YouTube only) |
+| long5 | CASE from zero (simple vs searched, first TRUE wins, no ELSE, WHEN NULL, DECODE, ORA-00932, CASE in COUNT/SUM/ORDER BY, PL/SQL ORA-06592) | long 16:9 | v2.1.1 | published (youtu.be/0vHOnhGBwmA) | — (long videos are YouTube only) |
 | long1 | Oracle query tuning guide | long 16:9 | v1 | published (youtu.be/4wCKJUGmJkI) | — |
 | long2 | row-by-row → set-based PL/SQL (52× faster) | long 16:9 | v1 | published (youtu.be/PsdrJkilqTY) | — |
 | long3 | how a SELECT runs (parse → optimize → execute → fetch) | long 16:9 | v2 | published (youtu.be/y4A-vURIPH4) | — |
@@ -73,8 +74,8 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 |---|---|---|
 | long4 | (choose) | 10–12 chapters, own 16:9 layout |
 | ~~58~~ | NULL logic → made as long4 | done 2026-11-27 |
-| — | CASE expressions | beginner |
-| — | window functions from zero (ROW_NUMBER, RANK) | beginner angle (33 was advanced) |
+| ~~—~~ | CASE expressions → made as long5 | done 2026-11-28 |
+| long6 | window functions from zero (ROW_NUMBER, RANK) | beginner angle (33 was advanced); announced at the end of long5 |
 | — | LIKE, wildcards and why leading % kills an index | beginner + performance |
 | — | INSERT / UPDATE / DELETE basics | beginner |
 | — | views | beginner |
@@ -86,3 +87,4 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | demo | 2026-11-21 | v2.1 final | 1080×1920/30 | 17.1 s | 115 s (cold TTS) | 1148 MB | Kokoro sid16 0.9 | passed (A/B) | v21out/demo_new_final.mp4 | glow washed out highlighted row → halo glow; camera zoom hid title → zoom ≤1.08 |
 | 57 | 2026-11-21 | v2.1.1 final | 1080×1920/30 | 173.9 s | 907 s video + 21 s audio (5216 frames, 0.35 s/frame/proc) | 1369 MB | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.03 LUFS, −1.24 dBTP) | sql_video57_EN_execution_plans.mp4, covers/cover57.jpg, meta/cap5762.json | Kokoro silently SKIPPED words missing from lexicon-us-en (wants, columns, expects, optimizer, Oracle's…) → engine fix v2.1.1 `voice21.patch_lexicon` derives inflected forms; callout lines crossed table rows → pills under columns; camera pan pushed code under title → removed |
 | long4 | 2026-11-27 | v2.1.1 final | 1920×1080/30 | 359.6 s | 1650 s video + 39 s audio | — | Kokoro sid16 0.9 + OOV patch + names in MANUAL | all gates passed (−14.03 LUFS, −1.24 dBTP) | long4_null_logic.mp4, thumbs/long4.jpg, meta/long4.json | Kokoro skipped example names (Sara, Rauf, Leyla) and 'subquery' → MANUAL entries; TTS cache key now includes MANUAL hash; table3d got ccol (NULL cells purple); blocklist patterns back./eod. narrowed to `back.\w` (plain English 'back.' was a false positive) |
+| long5 | 2026-11-28 | v2.1.1 final | 1920×1080/30 | 323.6 s | 1488 s video + 33 s audio | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.02 LUFS, −1.13 dBTP) | long5_case.mp4, thumbs/long5.jpg, meta/long5.json | `>=` in the YouTube description failed the no-< > gate → use ≥; single letters N/S/D/C read badly → {N|en}/{S|ess}/{D|dee}/{C|see}; added ELSE line inline instead of an overlay chip; easing name 'io' does not exist → in_out_cubic |
