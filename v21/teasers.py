@@ -241,7 +241,100 @@ T6 = [
       (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
 ]
 
-SETS = {"long4": T4, "long5": T5, "long6": T6}
+# ------------------------------------------------------------------ long7 teaser: LIKE
+IDX7 = ["Aleks", "Ali", "Alina", "Amir", "…", "Kamal", "…", "Natali", "…", "Sara"]
+CODES7 = ["A_1", "AB1", "AX1", "B_2"]
+
+
+def l_hook(g):
+    sql_exec(g, 50, 330, ["SELECT * FROM customers", "WHERE  name LIKE 'Ali%';"], a=g.on(0, .1), fs=36, w=980, done=[1])
+    box(g, (50, 520, 1030, 680), GREEN, g.on(0, 1.2), "0.01 s", "starts with Ali", 60, 34)
+    if g.b >= 1:
+        sql_exec(g, 50, 760, ["SELECT * FROM customers", "WHERE  name LIKE '%ali%';"], a=g.on(1, .1), fs=36, w=980)
+        p = g.at(1, .6, 2.4)
+        box(g, (50, 950, 1030, 1110), RED, g.on(1, .6), f"{9 * p:.1f} s" if g.b == 1 else "9.0 s", "contains ali", 60, 34)
+    if g.b >= 2:
+        pill(g, 540, 1230, "one % moved to the front", YEL, g.on(2, .2), 42, fill=True)
+        tx(g, 540, 1310, "example timings · 5 000 000 rows", S.SN(28), DIM, g.on(2, .5), "mm")
+
+
+def l_index(g):
+    a0 = g.on(0)
+    tx(g, 290, 340, "index on name (sorted)", S.SB(32), CYAN, a0, "mm")
+    for i, n in enumerate(IDX7):
+        y = 380 + i * 70; r = (70, y, 510, y + 60)
+        inr = g.b == 0 and i in (1, 2)
+        sc = g.b == 1 and i <= int(10 * g.at(1, .5, 2.8))
+        col = GREEN if inr else (RED if sc else (70, 80, 110))
+        g.d.rounded_rectangle(r, 10, fill=mix(mix(col, .25, CARD), a0), outline=mix(col, a0), width=2)
+        tx(g, 95, y + 30, n, S.MB(32), WHITE, a0, "lm")
+    if g.b == 0:
+        chip(g, 790, 420, 440, 90, "LIKE 'Ali%'", GREEN, g.on(0, .3), 40)
+        tx(g, 790, 520, "jump to Ali,", S.SB(34), SOFT, g.on(0, .8), "mm")
+        tx(g, 790, 570, "stop after Alina", S.SB(34), SOFT, g.on(0, 1.0), "mm")
+        box(g, (70, 1130, 1010, 1270), GREEN, g.on(0, 1.4), "INDEX RANGE SCAN", "like a phone book: open at A", 46, 32)
+    else:
+        chip(g, 790, 420, 440, 90, "LIKE '%li'", RED, g.on(1, .1), 40)
+        tx(g, 790, 520, "first letter", S.SB(34), SOFT, g.on(1, .5), "mm")
+        tx(g, 790, 570, "unknown …", S.SB(34), SOFT, g.on(1, .7), "mm")
+        box(g, (70, 1130, 1010, 1270), RED, g.on(1, 1.4), "TABLE ACCESS FULL", "read every page, A to Z", 46, 32)
+
+
+def l_case(g):
+    sql_exec(g, 50, 360, ["WHERE name LIKE 'ali%'"], a=g.on(0, .1), fs=40, w=980)
+    box(g, (50, 500, 1030, 660), RED, g.on(0, 1.0), "no rows", "LIKE is case-sensitive", 56, 34)
+    if g.b >= 1:
+        sql_exec(g, 50, 760, ["WHERE UPPER(name) LIKE 'ALI%'"], a=g.on(1, .1), fs=40, w=980, done=[0])
+        box(g, (50, 900, 1030, 1060), GREEN, g.on(1, 1.0), "Ali ✓  Alina ✓", "index it with a function-based index", 52, 32)
+
+
+def l_escape(g):
+    def codes(marks, bt, dly):
+        for i, c in enumerate(CODES7):
+            y = 700 + i * 100; r = (300, y, 780, y + 82); lit = marks[i]
+            g.d.rounded_rectangle(r, 14, fill=mix(CARD, g.on(0)), outline=mix(GREEN if lit else (60, 70, 100), g.on(0)), width=3)
+            tx(g, 335, y + 41, c, S.MB(40), GREEN if lit else DIM, g.on(0), "lm")
+            S.check(g, 735, y + 41, lit, g.on(bt, dly + i * .25), 22)
+    if g.b == 0:
+        sql_exec(g, 50, 360, ["WHERE code LIKE 'A_1'"], a=g.on(0, .1), fs=40, w=980)
+        pill(g, 540, 560, "_ is a wildcard!", RED, g.on(0, 1.0), 42)
+        codes([1, 1, 1, 0], 0, 1.4)
+    else:
+        sql_exec(g, 50, 360, ["WHERE code LIKE 'A\\_1'", "ESCAPE '\\';"], a=g.on(1, .1), fs=40, w=980, done=[1])
+        pill(g, 540, 600, "\\_  = a real underscore", GREEN, g.on(1, .9), 42)
+        codes([1, 0, 0, 0], 1, 1.2)
+
+
+def l_cta(g):
+    cta(g, ["% and _ from zero", "LIKE is case-sensitive", "UPPER + function-based index", "ORA-01424 escape trap", "NULL and Oracle Text"], "LIKE from zero · 5 min")
+
+
+T7 = [
+    ("Same LIKE, 900× slower", WHITE, l_hook, [
+        "Names that *start* with Ali: one hundredth of a second.",
+        "Names that *contain* ali: nine seconds.",
+        "One percent sign moved to the front. Why?"],
+     [(0, .1, "data", dict(dur=1.0, amp=.15)), (0, 1.2, "success", dict(amp=.3)), (1, .6, "riser", dict(dur=1.8, amp=.2)), (1, 2.4, "error", dict(amp=.3)),
+      (2, .2, "impact", dict(amp=.35))]),
+    ("Why the index can't help", GREEN, l_index, [
+        "An index is a phone book, sorted by name. With Ali percent, Oracle jumps straight to Ali, and stops after Alina.",
+        "With percent li, the first letter is unknown. Nowhere to jump. So Oracle reads *every row*."],
+     [(0, .3, "click", dict(tone=1.1)), (0, 1.4, "success", dict(amp=.3)), (1, .5, "riser", dict(dur=2.3, amp=.2)), (1, 1.4, "error", dict(amp=.25))]),
+    ("Case matters", ORANGE, l_case, [
+        "Careful: in Oracle, LIKE is *case sensitive*. The lowercase pattern finds *nothing*.",
+        "Wrap the name in UPPER, and search in capitals. And give it a *function based index*, or you're back to a full scan."],
+     [(0, 1.0, "error", dict(amp=.3)), (1, .1, "data", dict(dur=1.0, amp=.15)), (1, 1.0, "success", dict(amp=.3))]),
+    ("A real underscore", PURP, l_escape, [
+        "And a trap: underscore is a *wildcard*. So A B one and A X one match too.",
+        "Escape it with a backslash, and say ESCAPE. Now only A underscore one matches."],
+     [(0, 1.0, "error", dict(amp=.3)), (1, .1, "data", dict(dur=1.0, amp=.15)), (1, 1.2, "success", dict(amp=.35))]),
+    ("Full video on YouTube", YEL, l_cta, [
+        "The full video also covers case sensitivity, function based indexes, the ORA zero one four two four trap, and NULL. Watch it on my YouTube channel, and follow for more."],
+     [(0, .3, "impact", dict(amp=.35)), (0, 1.2, "click", dict(tone=1.0)), (0, 1.65, "click", dict(tone=1.1)), (0, 2.1, "click", dict(tone=1.2)),
+      (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
+]
+
+SETS = {"long4": T4, "long5": T5, "long6": T6, "long7": T7}
 
 if __name__ == "__main__":
     which = sys.argv[1]

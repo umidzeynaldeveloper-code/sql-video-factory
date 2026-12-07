@@ -66,6 +66,7 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | long4 | NULL logic from zero (three-valued logic, IS NULL, NOT IN trap, NVL/COALESCE, aggregates, '' = NULL, NULLS FIRST/LAST) | long 16:9 | v2.1.1 | published (youtu.be/Cvnrs0rWjt0) | IG teaser scheduled 2026-12-08 20:00 |
 | long5 | CASE from zero (simple vs searched, first TRUE wins, no ELSE, WHEN NULL, DECODE, ORA-00932, CASE in COUNT/SUM/ORDER BY, PL/SQL ORA-06592) | long 16:9 | v2.1.1 | published (youtu.be/0vHOnhGBwmA) | IG teaser scheduled 2026-12-09 20:00 |
 | long6 | window functions from zero (OVER, PARTITION BY, ROW_NUMBER/RANK/DENSE_RANK, top-N per group + ORA-30483, order of execution, running totals, RANGE vs ROWS, LAG/LEAD) | long 16:9 | v2.1.2 | published (youtu.be/7NJNT5YBSgs; stuck first upload EuPHhM4cJUg deleted 2026-12-07 with owner OK) | IG teaser scheduled 2026-12-10 20:00 |
+| long7 | LIKE from zero (% and _, four patterns, case sensitivity, phone-book analogy, INDEX RANGE SCAN vs TABLE ACCESS FULL, UPPER + function-based index, ESCAPE, ORA-01424, NULL, Oracle Text CONTAINS) | long 16:9 | v2.1.2 | published (youtu.be/QDhspOzewZ8) | IG teaser scheduled 2026-12-11 20:00 |
 | long1 | Oracle query tuning guide | long 16:9 | v1 | published (youtu.be/4wCKJUGmJkI) | — |
 | long2 | row-by-row → set-based PL/SQL (52× faster) | long 16:9 | v1 | published (youtu.be/PsdrJkilqTY) | — |
 | long3 | how a SELECT runs (parse → optimize → execute → fetch) | long 16:9 | v2 | published (youtu.be/y4A-vURIPH4) | — |
@@ -77,8 +78,8 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | ~~58~~ | NULL logic → made as long4 | done 2026-11-27 |
 | ~~—~~ | CASE expressions → made as long5 | done 2026-11-28 |
 | ~~long6~~ | window functions → made as long6 | done 2026-12-07 |
-| long7 | LIKE, wildcards and why leading % kills an index | beginner + performance; announced at the end of long6 |
-| — | INSERT / UPDATE / DELETE basics | beginner |
+| ~~long7~~ | LIKE → made as long7 | done 2026-12-08 |
+| long8 | INSERT / UPDATE / DELETE basics | beginner; announced at the end of long7 |
 | — | views | beginner |
 | — | PL/SQL block basics, cursors | beginner |
 
@@ -91,3 +92,4 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | long5 | 2026-11-28 | v2.1.1 final | 1920×1080/30 | 323.6 s | 1488 s video + 33 s audio | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.02 LUFS, −1.13 dBTP) | long5_case.mp4, thumbs/long5.jpg, meta/long5.json | `>=` in the YouTube description failed the no-< > gate → use ≥; single letters N/S/D/C read badly → {N|en}/{S|ess}/{D|dee}/{C|see}; added ELSE line inline instead of an overlay chip; easing name 'io' does not exist → in_out_cubic |
 | long6 | 2026-12-07 | v2.1.2 final | 1920×1080/30 | 332.6 s | 1435 s video + 35 s audio | — | Kokoro sid16 0.9 + OOV patch | all gates passed after audio remaster (−14.06 LUFS, −1.76 dBTP) | long6_window_functions.mp4, thumbs/long6.jpg, meta/long6.json | first master hit TP +0.84 dBTP / 1 clipped sample (loudnorm fell back to dynamic) → v2.1.2: 4x-oversampled alimiter −2 dBFS after loudnorm in audio.master_2pass; audio remastered from mix.wav and remuxed (video stream copied); SQL static check flagged narration "doesn't … from … where" as SQL → script text changed to "does not" (the burned-in subtitle still says doesn't); name Nigar added to MANUAL |
 | igteasers L4-L6 | 2026-12-07 | v2.1.2 final | 1080×1920/30 | 46–54 s | ~4–5 min each | — | Kokoro sid16 0.9 | all gates passed | igteaser_long4/5/6.mp4, covers/coverL4-6.jpg, meta/igteasers.json | 'is null' reads as 'his gnaw' → say 'the {IS NULL|is null} check'; table name labels collide with the title in portrait → tables at y≥370; IG: scheduled Dec 8/9/10 20:00 |
+| long7 + igteaser L7 | 2026-12-08 | v2.1.2 final | 1920×1080/30 + 1080×1920/30 | 285.9 s + 67.8 s | ~24 min + ~5 min | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.06 LUFS, −1.88 dBTP) | long7_like.mp4, igteaser_long7.mp4, thumbs/long7.jpg, covers/coverL7.jpg, meta/long7.json, meta/igteasers.json L7 | MANUAL += alina, natali, wildcard; digits in narration ('A_1') are skipped by Kokoro → write 'one'; emoji 🔍 renders as tofu → draw icons; a 2nd render started on top of a running one corrupts part*.mp4 → check `ps` first; YouTube: pressing Escape closed the upload dialog → reopened via 'Edit draft' (details kept); L6 teaser caption URL fixed to 7NJNT5YBSgs |
