@@ -61,6 +61,10 @@ COVERS = {
     55: ("COMMIT\nROLLBACK", "Pencil, pen & eraser", PINK),
     56: ("INDEXES", "Why some queries are instant", GREEN),
     57: ("EXECUTION\nPLANS", "Read Oracle's route, from zero", YEL),
+    # Instagram teasers of the long videos (no number: chip says the full video is on YouTube)
+    "L4": ("NULL\nLOGIC", "Why NULL = NULL is not TRUE", PURP),
+    "L5": ("CASE", "if / else inside SQL", YEL),
+    "L6": ("WINDOW\nFUNCTIONS", "Keep every row + rank it", GREEN),
 }
 
 def cover(n, out):
@@ -72,10 +76,15 @@ def cover(n, out):
         a = .10 * (1 - r / 520)
         d.ellipse((540 - r, 900 - r, 540 + r, 900 + r), fill=mix(col, a))
     # giant ghost number
-    ct(d, 330, str(n), SB(560), mix(col, .18), 1)
+    teaser = isinstance(n, str)
+    ct(d, 330, "▶" if teaser else str(n), SB(560), mix(col, .18), 1)
     # top chip
-    d.rounded_rectangle((300, 300, 780, 390), 45, fill=col)
-    ct(d, 318, f"ORACLE  ·  #{n}", SB(48), BG)
+    if teaser:
+        d.rounded_rectangle((190, 300, 890, 390), 45, fill=col)
+        ct(d, 322, "FULL VIDEO ON YOUTUBE", SB(40), BG)
+    else:
+        d.rounded_rectangle((300, 300, 780, 390), 45, fill=col)
+        ct(d, 318, f"ORACLE  ·  #{n}", SB(48), BG)
     # title
     lines = title.split("\n")
     L = max(len(l) for l in lines); fs = 150 if L <= 7 else 124 if L <= 9 else 104 if L <= 11 else 92
@@ -95,6 +104,6 @@ def cover(n, out):
 if __name__ == "__main__":
     import os
     os.makedirs("/home/claude/sql-developer-videos/covers", exist_ok=True)
-    for n in (map(int, sys.argv[1:]) if len(sys.argv) > 1 else COVERS):
+    for n in ([int(a) if a.isdigit() else a for a in sys.argv[1:]] if len(sys.argv) > 1 else COVERS):
         cover(n, f"/home/claude/sql-developer-videos/covers/cover{n}.jpg")
     print("ok")

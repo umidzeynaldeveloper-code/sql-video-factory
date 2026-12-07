@@ -40,6 +40,7 @@ Autonomy never authorises: new paid services, new accounts, sharing secrets, or 
 
 ## 3. Content strategy & topic selection
 - **Format decision (owner, 2026-11-22): from now on ONLY long-form videos, 16:9 1920×1080. No new Shorts/Reels** — long videos get more views on the channel. Short-format rules below apply only to already-made videos 1–57.
+- **Instagram teasers (owner, 2026-12-07):** every long video also gets a 60–90 s vertical 9:16 teaser for Instagram (1–2 key chapters re-laid out for portrait, never a crop of the 16:9 frame), ending with "full video on YouTube @UmidZeynalDeveloper". Long videos themselves stay YouTube-only (16:9 on IG is unreadable and IG does not recommend Reels over 3 min to new audiences). Script: `v21/teasers.py`, output `igteaser_longN.mp4`.
 Pool: real SQL problems, Oracle internals, query optimisation, indexes & plans, joins & aggregation, transactions/locking/concurrency, PL/SQL, performance tuning, beginner mistakes, advanced SQL, architecture, real-world troubleshooting.
 - Since video 51 the channel line is **beginner-first** (explain to someone with zero experience); alternate with practical/advanced topics when the beginner line has covered the basics of an area.
 - Pick by audience value, not complexity: a great visual of a simple idea beats a complex topic.
