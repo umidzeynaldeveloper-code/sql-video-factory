@@ -236,6 +236,9 @@ def master_2pass(inp, out, I=-14.0, TP=-1.5, LRA=11.0):
     j = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
     f = (f"loudnorm=I={I}:TP={TP}:LRA={LRA}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    # loudnorm falls back to dynamic mode when linear gain would break TP, and AAC adds inter-sample overshoot:
+    # a 4x-oversampled safety limiter at -2 dBFS keeps the final true peak under -1 dBTP (long6 hit +0.84 dBTP without it)
+    f += ",aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=disabled,aresample=" + str(SR)
     _ff(["-i", inp, "-af", f, "-ar", str(SR), out])
     return j
 

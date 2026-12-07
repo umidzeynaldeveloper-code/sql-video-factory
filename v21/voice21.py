@@ -61,7 +61,8 @@ _BASE = None; _EXTRA = {}; _TTS = {"obj": None, "n": -1}
 VOICELESS = set("ptkfθ"); SIBIL = set("szʃʒʧʤ")
 MANUAL = {"gps": "ʤ ˌ i p ˌ i ˈ ɛ s", "subquery": "s ˈ ʌ b k w ˌ ɪ ɹ i", "subqueries": "s ˈ ʌ b k w ˌ ɪ ɹ i z",
           # example names used on screen (Azerbaijani)
-          "rauf": "ɹ ɑ ˈ u f", "leyla": "l ˈ A l ə", "sara": "s ˈ ɑ ɹ ə"}
+          "rauf": "ɹ ɑ ˈ u f", "leyla": "l ˈ A l ə", "sara": "s ˈ ɑ ɹ ə", "nigar": "n ˈ i ɡ ɑ ɹ",
+          "leed": "l ˈ i d"}
 
 
 def _base():

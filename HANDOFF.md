@@ -36,11 +36,13 @@ Engine for new videos: **v2.1** (`v21/engine.py`, PRODUCTION preset), scripts as
 **Owner decision 2026-11-22: only LONG videos (16:9, 1920×1080) from now on — no new Shorts.**
 2. ~~long4 — NULL logic~~ done 2026-11-27 (youtu.be/Cvnrs0rWjt0), script `v21/long4.py`, thumbnail `make_thumb_long4.py` — **copy this structure for every new long video** (Stage21(1920,1080), content y 200–880, chapters from `build21(...)['starts']`, `qa.py --max 900 --expect 1920x1080`).
 3. ~~long5 — CASE~~ done 2026-11-28 (youtu.be/0vHOnhGBwmA), `v21/long5.py`, `make_thumb_long5.py`.
-4. **long6 — window functions from zero** (ROW_NUMBER, RANK, DENSE_RANK, PARTITION BY, running totals; announced at the end of long5).
-5. Then continue beginner-first topics as long videos (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
+4. ~~long6 — window functions~~ done 2026-12-07 (youtu.be/EuPHhM4cJUg), `v21/long6.py`, `make_thumb_long6.py`.
+5. **long7 — LIKE, wildcards and why a leading % is slow** (announced at the end of long6).
+6. Then continue beginner-first topics as long videos (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
 After each video: publish to **both** YouTube and Instagram the same day, so Instagram never falls behind.
 After every 5–6 videos: update this file (status + next), commit, and tell the owner to start a new chat.
 
+Engine note v2.1.2: `audio.master_2pass` ends with a 4x-oversampled `alimiter` at −2 dBFS (true-peak safety). If only the audio fails QA, remaster from `outLx/mix.wav` and remux with `-c:v copy` instead of re-rendering.
 Engine note v2.1.1: `voice21.KokoroProvider` now writes `/home/claude/tts2/lexicon-extra-en.txt` (derived inflections) — check the render log for `[voice] OOV` and reword or add to `MANUAL` if any word stays unknown.
 
 ## 5. Setup in a fresh workspace
