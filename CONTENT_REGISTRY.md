@@ -65,7 +65,7 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | 57 | execution plans from zero (beginner angle; 6 & 29 were advanced) | short 9:16 | v2.1 | published (youtube.com/shorts/8ASy_q1y8k4) | scheduled (IG native, 2026-11-28 20:00) |
 | long4 | NULL logic from zero (three-valued logic, IS NULL, NOT IN trap, NVL/COALESCE, aggregates, '' = NULL, NULLS FIRST/LAST) | long 16:9 | v2.1.1 | published (youtu.be/Cvnrs0rWjt0) | IG teaser scheduled 2026-12-08 20:00 |
 | long5 | CASE from zero (simple vs searched, first TRUE wins, no ELSE, WHEN NULL, DECODE, ORA-00932, CASE in COUNT/SUM/ORDER BY, PL/SQL ORA-06592) | long 16:9 | v2.1.1 | published (youtu.be/0vHOnhGBwmA) | IG teaser scheduled 2026-12-09 20:00 |
-| long6 | window functions from zero (OVER, PARTITION BY, ROW_NUMBER/RANK/DENSE_RANK, top-N per group + ORA-30483, order of execution, running totals, RANGE vs ROWS, LAG/LEAD) | long 16:9 | v2.1.2 | published (youtu.be/7NJNT5YBSgs; first upload EuPHhM4cJUg stuck at 18% — delete after owner OK) | IG teaser scheduled 2026-12-10 20:00 |
+| long6 | window functions from zero (OVER, PARTITION BY, ROW_NUMBER/RANK/DENSE_RANK, top-N per group + ORA-30483, order of execution, running totals, RANGE vs ROWS, LAG/LEAD) | long 16:9 | v2.1.2 | published (youtu.be/7NJNT5YBSgs; stuck first upload EuPHhM4cJUg deleted 2026-12-07 with owner OK) | IG teaser scheduled 2026-12-10 20:00 |
 | long1 | Oracle query tuning guide | long 16:9 | v1 | published (youtu.be/4wCKJUGmJkI) | — |
 | long2 | row-by-row → set-based PL/SQL (52× faster) | long 16:9 | v1 | published (youtu.be/PsdrJkilqTY) | — |
 | long3 | how a SELECT runs (parse → optimize → execute → fetch) | long 16:9 | v2 | published (youtu.be/y4A-vURIPH4) | — |

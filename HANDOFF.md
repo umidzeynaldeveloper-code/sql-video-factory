@@ -30,7 +30,7 @@ Nothing from the owner's real job may appear in frames, narration, captions, tit
 
 ## 4. Next
 **Done 2026-12-07:** IG teasers L4/L5/L6 scheduled natively for Dec 8/9/10 20:00. IG audit: profile has 57 posts and every video 39–57 is there (1–38 count matches), so nothing is missing — but 44–53 were posted out of order (Metricool queue + native queue ran in parallel), e.g. grid order 53, 52, 47, 51, 46, 50, 45, 49, 44, 48. IG cannot reorder posts; keep ONE posting queue from now on.
-**YouTube lesson:** never close the Studio tab until the upload dialog says "Upload complete" — long6's first upload (EuPHhM4cJUg) died at 18% when the tab was closed; re-uploaded as 7NJNT5YBSgs. Delete EuPHhM4cJUg once the owner confirms.
+**YouTube lesson:** never close the Studio tab until the upload dialog says "Upload complete" — long6's first upload (EuPHhM4cJUg) died at 18% when the tab was closed; re-uploaded as 7NJNT5YBSgs. EuPHhM4cJUg deleted 2026-12-07 (owner confirmed).
 
 Instagram: Reel 57 scheduled natively for 2026-11-28 20:00 (done from the owner's home Chrome). Note: the owner's **work PC Chrome cannot open instagram.com**; YouTube works in both. In §8 the cover input is the LAST `input[type=file]` inside `div[role=dialog]` (the first image input on the page is the profile photo).
 
