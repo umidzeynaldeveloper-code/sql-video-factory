@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 BLOCK = os.path.expanduser("~/.sqlvf_blocklist")
 SQL_START = re.compile(r"^\s*(SELECT|FROM|WHERE|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|TRUNCATE|BEGIN|DECLARE|MERGE|WITH|GROUP BY|ORDER BY|HAVING|JOIN|LEFT JOIN|INNER JOIN|COMMIT|ROLLBACK|SAVEPOINT|EXPLAIN|END|FOR|LOOP|IF|EXCEPTION|OPEN|FETCH|CLOSE|SET|VALUES|USING|ON|AND|OR|UNION)\b")
-NON_ORACLE = [(r"\bLIMIT\s+\d", "LIMIT is not Oracle (use FETCH FIRST n ROWS ONLY, 12c+)"), (r"\bSELECT\s+TOP\s+\d", "TOP is SQL Server"),
+NON_ORACLE = [(r"(?m)^(?!.*\bBULK\s+COLLECT\b).*\bLIMIT\s+\d", "LIMIT is not Oracle (use FETCH FIRST n ROWS ONLY, 12c+)"), (r"\bSELECT\s+TOP\s+\d", "TOP is SQL Server"),
               (r"\bISNULL\s*\(", "ISNULL is SQL Server (use NVL)"), (r"\bIFNULL\s*\(", "IFNULL is MySQL (use NVL)"), (r"`", "backticks are MySQL"),
               (r"\bAUTO_INCREMENT\b", "AUTO_INCREMENT is MySQL (use IDENTITY, 12c+)"), (r"\bGETDATE\s*\(", "GETDATE is SQL Server (use SYSDATE)"),
               (r"\bNOW\s*\(\s*\)", "NOW() is not Oracle (use SYSDATE / SYSTIMESTAMP)"), (r"\bSERIAL\b", "SERIAL is PostgreSQL"),

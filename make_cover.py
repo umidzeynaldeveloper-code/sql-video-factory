@@ -67,6 +67,9 @@ COVERS = {
     "L6": ("WINDOW\nFUNCTIONS", "Keep every row + rank it", GREEN),
     "L7": ("LIKE\nAND %", "Why a leading % is slow", YEL),
     "L8": ("INSERT\nUPDATE\nDELETE", "Never forget the WHERE", RED),
+    "L1": ("40 MIN\n→ 2 SEC", "SQL tuning, step by step", GREEN),
+    "L2": ("52×\nFASTER", "Row-by-row → set-based PL/SQL", YEL),
+    "L3": ("PRESS\nENTER", "How Oracle runs a SELECT", CYAN),
 }
 
 def cover(n, out):
