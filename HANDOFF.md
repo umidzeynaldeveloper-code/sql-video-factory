@@ -41,7 +41,7 @@ Engine for new videos: **v2.1** (`v21/engine.py`, PRODUCTION preset), scripts as
 3. ~~long5 — CASE~~ done 2026-11-28 (youtu.be/0vHOnhGBwmA), `v21/long5.py`, `make_thumb_long5.py`.
 4. ~~long6 — window functions~~ done 2026-12-07 (youtu.be/7NJNT5YBSgs), `v21/long6.py`, `make_thumb_long6.py`.
 5. ~~long7 — LIKE~~ done 2026-12-08 (youtu.be/QDhspOzewZ8), `v21/long7.py`, `make_thumb_long7.py`; IG teaser L7 scheduled 2026-12-11 20:00.
-5b. long8 — INSERT, UPDATE, DELETE: rendered + QA'd 2026-12-11 (`v21/long8.py`, `make_thumb_long8.py`), files pushed. **TODO: upload to YouTube (meta/long8.json, thumbs/long8.jpg, playlist SQL Basics), then put the URL into meta/igteasers.json L8 and schedule the IG teaser (covers/coverL8.jpg) for 2026-12-12 20:00 from the home Chrome.**
+5b. long8 — INSERT, UPDATE, DELETE: published 2026-12-11 (youtu.be/jkCrMI9_Qe0), `v21/long8.py`. **TODO: schedule the IG teaser (covers/coverL8.jpg) for 2026-12-12 20:00 from the home Chrome.**
 5c. **long9 — views from zero** (announced at the end of long8).
 6. Then continue beginner-first topics as long videos (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
 After each video: publish to **both** YouTube and Instagram the same day, so Instagram never falls behind.
