@@ -117,6 +117,7 @@ Automated: `python3 v21/qa.py <final.mp4> --script v21/videoNN.py --meta <meta.j
 - Audio: integrated loudness −14 ± 1 LUFS, true peak ≤ −1.0 dBTP, no clipped samples.
 - Text/meta: no `<` `>` in descriptions/captions, ≤ 5 IG hashtags, YouTube title without number, description starts with the number.
 - Confidentiality: private block list grep on script + metadata = 0 hits.
+- Owner's rule (2026-12-12): no name, naming, brand or data of the owner's employer may appear anywhere — videos, narration, captions, covers, thumbnails, repo files, and every published YouTube/Instagram post (titles, descriptions, captions, comments). Before publishing, also run the block list against the YouTube description and IG caption text. Use invented data only.
 - SQL static check on every SQL line found in the script.
 Manual (Claude looks): preview sheets + 6 frames from the final (texts readable, nothing cut, no overlap with subtitles, transitions clean, no empty/too long scenes); Whisper check flags fixed; voice clearly above effects; sync by watching a few beats.
 Fix → re-run → only then publish. Never present a failing video as final.
