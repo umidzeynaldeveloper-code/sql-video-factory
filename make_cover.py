@@ -66,6 +66,7 @@ COVERS = {
     "L5": ("CASE", "if / else inside SQL", YEL),
     "L6": ("WINDOW\nFUNCTIONS", "Keep every row + rank it", GREEN),
     "L7": ("LIKE\nAND %", "Why a leading % is slow", YEL),
+    "L8": ("INSERT\nUPDATE\nDELETE", "Never forget the WHERE", RED),
 }
 
 def cover(n, out):

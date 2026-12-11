@@ -334,7 +334,101 @@ T7 = [
       (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
 ]
 
-SETS = {"long4": T4, "long5": T5, "long6": T6, "long7": T7}
+# ------------------------------------------------------------------ long8 teaser: INSERT / UPDATE / DELETE
+BASE8 = [["1", "Ali", "London"], ["2", "Sara", "Paris"], ["3", "Rauf", "London"]]
+
+
+def cust8(g, x, y, rows, a, hl=(), name="customers", cw=(120, 220, 260), fs=38, rh=76):
+    return table3d(g, x, y, ["id", "name", "city"], rows, list(cw), rh=rh, a=a, fs=fs, col=CYAN, hl=hl, name=name,
+                   ccol=lambda i, c: YEL if (i in hl and c == 2) else None)
+
+
+def d_hook(g):
+    rows = [list(r) for r in BASE8]
+    if g.b in (1, 2):
+        for r in rows: r[2] = "Rome"
+    sql_exec(g, 50, 330, ["UPDATE customers", "SET    city = 'Rome';"], a=g.on(0, .1), fs=40, w=980, typed=g.at(0, .3, 1.8) if g.b == 0 else 1)
+    cust8(g, 170, 600, rows, g.on(0), hl=(0, 1, 2) if g.b in (1, 2) else ())
+    if g.b in (1, 2):
+        tx(g, 540, 990, "3 rows updated.", S.MB(44), RED, g.on(1, .1), "mm")
+        pill(g, 540, 1090, "no WHERE → every row", RED, g.on(1, .6), 42)
+    if g.b == 2:
+        tx(g, 540, 1200, "with 5 000 000 customers?", S.SB(44), ORANGE, g.on(2, .2), "mm")
+    if g.b >= 3:
+        sql_exec(g, 300, 970, ["ROLLBACK;"], a=g.on(3, .1), fs=44, w=480, done=[0])
+        tx(g, 540, 1130, "Rollback complete.", S.MB(44), GREEN, g.on(3, .7), "mm")
+
+
+def d_habit(g):
+    sql_exec(g, 50, 330, ["SELECT COUNT(*) FROM customers", "WHERE  city = 'London';"], a=g.on(0, .1), fs=36, w=980, done=[1])
+    tx(g, 540, 520, "1.  COUNT(*) = 2", S.MB(44), CYAN, g.on(0, 1.0), "mm")
+    if g.b >= 1:
+        sql_exec(g, 50, 630, ["UPDATE customers SET city = 'Rome'", "WHERE  city = 'London';"], a=g.on(1, .1), fs=36, w=980, done=[1])
+        tx(g, 540, 820, "2.  2 rows updated.", S.MB(44), GREEN, g.on(1, .9), "mm")
+    if g.b >= 2:
+        box(g, (90, 930, 990, 1100), YEL, g.on(2, .2), "counts match → COMMIT", "counts differ → ROLLBACK", 48, 36)
+
+
+def d_commit(g):
+    a0 = g.on(0)
+    mine = [list(r) for r in BASE8]; mine[1][2] = "Rome"
+    theirs = [list(r) for r in BASE8]
+    if g.b >= 1: theirs[1][2] = "Rome"
+    tx(g, 540, 340, "your session", S.SB(40), GREEN, a0, "mm")
+    cust8(g, 170, 430, mine, a0, hl=(1,), name=None, fs=34, rh=66)
+    tx(g, 540, 760, "a colleague's session", S.SB(40), CYAN, a0, "mm")
+    cust8(g, 170, 850, theirs, a0, hl=(1,) if g.b >= 1 else (), name=None, fs=34, rh=66)
+    if g.b == 0:
+        pill(g, 540, 1200, "still sees Paris — not committed", ORANGE, g.on(0, 1.4), 38)
+    else:
+        sql_exec(g, 300, 1160, ["COMMIT;"], a=g.on(1, .1), fs=44, w=480, done=[0])
+        tx(g, 540, 1320, "now everybody sees Rome", S.SB(40), GREEN, g.on(1, .8), "mm")
+
+
+def d_trunc(g):
+    box(g, (60, 340, 1020, 700), YEL, g.on(0, .1), None, None)
+    tx(g, 540, 400, "DELETE FROM t;", S.MB(48), YEL, g.on(0, .2), "mm")
+    for k, s_ in enumerate(("row by row, can use WHERE", "can ROLLBACK")):
+        tx(g, 110, 500 + k * 80, "• " + s_, S.SB(40), WHITE, g.on(0, .6 + k * .4), "lm")
+    if g.b >= 1:
+        box(g, (60, 780, 1020, 1140), RED, g.on(1, .1), None, None)
+        tx(g, 540, 840, "TRUNCATE TABLE t;", S.MB(48), RED, g.on(1, .2), "mm")
+        for k, s_ in enumerate(("DDL — empties it at once", "commits — no ROLLBACK")):
+            tx(g, 110, 940 + k * 80, "• " + s_, S.SB(40), WHITE, g.on(1, .6 + k * .4), "lm")
+
+
+def d_cta(g):
+    cta(g, ["INSERT: name the columns", "ORA-00001 and ORA-01400", "UPDATE / DELETE with WHERE", "row locks", "WHERE col = NULL trap"], "INSERT, UPDATE, DELETE · 5 min")
+
+
+T8 = [
+    ("One missing line", WHITE, d_hook, [
+        "You want to move *one* customer to Rome. Update customers, set city equals Rome.",
+        "Three rows updated. *Every* customer moved. You forgot the WHERE.",
+        "Now imagine five million customers.",
+        "Relax. Nothing is final until you commit. *ROLLBACK*, and it's all back."],
+     [(0, .3, "data", dict(dur=1.5, amp=.12)), (1, .1, "error", dict(amp=.35)), (2, .2, "riser", dict(dur=1.4, amp=.2)), (3, .1, "click", dict(tone=1.0)),
+      (3, .7, "success", dict(amp=.35))]),
+    ("SELECT first", CYAN, d_habit, [
+        "The habit that saves you: first, test the WHERE with a select. Two rows.",
+        "Then run the update with the *same* WHERE. Two rows updated.",
+        "Counts match? Commit. They don't? Rollback."],
+     [(0, 1.0, "sub_hit", dict(amp=.3)), (1, .9, "success", dict(amp=.3)), (2, .2, "click", dict(tone=1.1))]),
+    ("COMMIT", GREEN, d_commit, [
+        "Before you commit, your change is *invisible* to everyone else. Your colleague still sees Paris.",
+        "Commit, and now everybody sees Rome."],
+     [(0, 1.4, "click", dict(tone=.9)), (1, .1, "click", dict(tone=1.1)), (1, .8, "success", dict(amp=.35))]),
+    ("DELETE vs TRUNCATE", RED, d_trunc, [
+        "And delete versus truncate. Delete goes row by row, and you can roll it back.",
+        "Truncate empties the table at once. But it *commits*. No way back."],
+     [(0, .2, "sub_hit", dict(amp=.25)), (1, .2, "impact", dict(amp=.3))]),
+    ("Full video on YouTube", YEL, d_cta, [
+        "The full video also covers insert errors, row locks, and the equals NULL trap. Watch it on my YouTube channel, and follow for more."],
+     [(0, .3, "impact", dict(amp=.35)), (0, 1.2, "click", dict(tone=1.0)), (0, 1.65, "click", dict(tone=1.1)), (0, 2.1, "click", dict(tone=1.2)),
+      (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
+]
+
+SETS = {"long4": T4, "long5": T5, "long6": T6, "long7": T7, "long8": T8}
 
 if __name__ == "__main__":
     which = sys.argv[1]
