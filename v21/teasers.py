@@ -641,7 +641,83 @@ T3 = [
       (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
 ]
 
-SETS = {"long1": T1, "long2": T2, "long3": T3, "long4": T4, "long5": T5, "long6": T6, "long7": T7, "long8": T8}
+# ------------------------------------------------------------------ long9 teaser: views
+CUST9 = [["1", "Ali", "London"], ["2", "Sara", "Paris"], ["3", "Rauf", "London"]]
+
+
+def v_hook(g):
+    sql_exec(g, 50, 330, ["SELECT c.name, o.amount", "FROM   customers c", "JOIN   orders o ON o.cust_id = c.id", "WHERE  o.status = 'PAID'"], a=g.on(0, .1), fs=34, w=980)
+    if g.b >= 1:
+        for k in range(12):
+            x = 90 + (k % 4) * 230; y = 640 + (k // 4) * 130
+            al = g.on(1, .2 + k * .1)
+            g.d.rounded_rectangle((x, y, x + 210, y + 110), 14, fill=mix(CARD, al), outline=mix((70, 80, 110), al), width=2)
+            tx(g, x + 105, y + 55, f"report {k + 1}", S.SB(28), SOFT, al, "mm")
+        tx(g, 540, 1060, "the same query, copied 12 times", S.SB(40), ORANGE, g.on(1, 1.5), "mm")
+    if g.b >= 2:
+        pill(g, 540, 1180, "write it once: a VIEW", GREEN, g.on(2, .2), 44, fill=True)
+
+
+def v_what(g):
+    table3d(g, 170, 380, ["id", "name", "city"], CUST9, [120, 220, 260], rh=72, a=g.on(0), fs=36, col=CYAN, name="customers (table)")
+    tx(g, 540, 700, "stores the rows", S.SB(38), CYAN, g.on(0, .4), "mm")
+    if g.b >= 1:
+        sql_exec(g, 50, 800, ["CREATE VIEW london_customers AS", "SELECT * FROM customers", "WHERE  city = 'London';"], a=g.on(1, .1), fs=34, w=980, done=[2])
+        box(g, (90, 1020, 990, 1200), PURP, g.on(1, 1.0), "a view stores 0 rows", "only the saved SELECT", 52, 34)
+
+
+def v_check(g):
+    if g.b == 0:
+        rows = [list(r) for r in CUST9]
+        moved = g.at(0, 1.6, 1.7) >= 1
+        if moved: rows[0][2] = "Paris"
+        vis = [r for r in rows if r[2] == "London"]
+        sql_exec(g, 50, 340, ["UPDATE london_customers", "SET    city = 'Paris'", "WHERE  id = 1;"], a=g.on(0, .1), fs=36, w=980, done=[2] if moved else ())
+        table3d(g, 170, 640, ["id", "name", "city"], vis, [120, 220, 260], rh=72, a=g.on(0, .3), fs=36, col=PURP, name="london_customers (view)")
+        tx(g, 540, 960, "Ali left the view!", S.SB(42), ORANGE, g.on(0, 2.0), "mm")
+    else:
+        sql_exec(g, 50, 340, ["… WHERE city = 'London'", "WITH CHECK OPTION;"], a=g.on(1, .1), fs=38, w=980, done=[1])
+        box(g, (60, 580, 1020, 800), RED, g.on(1, 1.0), "ORA-01402", "rows must stay inside the view's WHERE", 60, 32, fill=(40, 16, 26))
+
+
+def v_star(g):
+    sql_exec(g, 50, 340, ["CREATE VIEW all_customers AS", "SELECT * FROM customers;"], a=g.on(0, .1), fs=36, w=980, done=[1])
+    tx(g, 540, 520, "Oracle saves: id, name, city", S.MB(36), PURP, g.on(0, .9), "mm")
+    if g.b >= 1:
+        sql_exec(g, 50, 620, ["ALTER TABLE customers ADD email …;"], a=g.on(1, .1), fs=36, w=980, done=[0])
+        box(g, (90, 760, 990, 940), RED, g.on(1, .9), "the view: still no email", "the * is expanded at creation", 50, 32)
+        tx(g, 540, 1030, "→ CREATE OR REPLACE VIEW again", S.SB(38), YEL, g.on(1, 1.6), "mm")
+
+
+def v_cta(g):
+    cta(g, ["hide joins: write it once", "hide salary: GRANT the view", "DML through a view", "ORA-01732, ORA-42399", "is a view faster?"], "Views from zero · 5 min")
+
+
+T9 = [
+    ("Copied 12 times", WHITE, v_hook, [
+        "Paid orders with customer names. A join and a filter.",
+        "Now the same query is copied into *twelve* reports. The rule changes, and you edit twelve places.",
+        "Or you write it once, and give it a name: a *view*."],
+     [(0, .1, "data", dict(dur=1.2, amp=.12)), (1, .2, "whoosh", dict(amp=.25)), (1, 1.5, "error", dict(amp=.25)), (2, .2, "success", dict(amp=.35))]),
+    ("What is a view?", CYAN, v_what, [
+        "A table *stores* rows.",
+        "The view stores only a *query*. Create view london customers, as select from customers, where city equals London. Zero rows of its own."],
+     [(0, .4, "sub_hit", dict(amp=.25)), (1, .1, "data", dict(dur=1.0, amp=.12)), (1, 1.0, "impact", dict(amp=.3))]),
+    ("The disappearing row", ORANGE, v_check, [
+        "A strange one. Through the London view, move Ali to Paris. One row updated, and Ali *disappears* from the view.",
+        "Add *with check option*, and Oracle refuses: {ORA-01402|O R A zero one four zero two}. Rows must stay inside the view's WHERE."],
+     [(0, .1, "data", dict(dur=1.4, amp=.12)), (0, 1.6, "whoosh", dict(amp=.3)), (1, .1, "click", dict(tone=1.0)), (1, 1.0, "error", dict(amp=.35))]),
+    ("The SELECT star trap", PURP, v_star, [
+        "And a trap: a view with select star. Oracle saves the *real* column list: {id|I D}, name, city.",
+        "Add an email column to the table, and the view still has no email. You have to create or replace the view again."],
+     [(0, .9, "sub_hit", dict(amp=.25)), (1, .1, "data", dict(dur=.8, amp=.12)), (1, .9, "error", dict(amp=.3)), (1, 1.6, "click", dict(tone=1.1))]),
+    ("Full video on YouTube", YEL, v_cta, [
+        "The full video also covers security with views, updating through a view, read only views, and whether a view makes your query faster. Watch it on my YouTube channel, and follow for more."],
+     [(0, .3, "impact", dict(amp=.35)), (0, 1.2, "click", dict(tone=1.0)), (0, 1.65, "click", dict(tone=1.1)), (0, 2.1, "click", dict(tone=1.2)),
+      (0, 2.55, "click", dict(tone=1.3)), (0, 3.0, "click", dict(tone=1.4))]),
+]
+
+SETS = {"long1": T1, "long2": T2, "long3": T3, "long4": T4, "long5": T5, "long6": T6, "long7": T7, "long8": T8, "long9": T9}
 
 if __name__ == "__main__":
     which = sys.argv[1]

@@ -44,7 +44,8 @@ Engine for new videos: **v2.1** (`v21/engine.py`, PRODUCTION preset), scripts as
 5b. long8 — INSERT, UPDATE, DELETE: published 2026-12-11 (youtu.be/jkCrMI9_Qe0), `v21/long8.py`. IG teaser L8 scheduled 2026-12-12 20:00 via Metricool (post uuid 3593837087539677676).
 5d. **IG scheduling without a browser: Metricool connector** (brand sql_developer_no1, blogId 7589850, tz Asia/Baku). createScheduledPost with media = raw.githubusercontent mp4, videoThumbnailUrl = raw cover jpg, providers instagram, instagramData {type: REEL, showReelOnFeed: true}, text = meta/igteasers.json caption. Works from any PC (the work PC blocks instagram.com). Check getScheduledPosts first to avoid duplicates.
 5e. IG queue (all via Metricool): L8 2026-12-12, L1 12-13, L2 12-14, L3 12-15, each 20:00 Baku. **Next free slot: 2026-12-16 20:00** (long9 teaser). Every long video now has an IG teaser (L1–L8).
-5c. **long9 — views from zero** (announced at the end of long8).
+5f. ~~long9 — views~~ published 2026-12-19 (youtu.be/AEcJ6DzCVP0), `v21/long9.py`, `make_thumb_long9.py`; IG teaser L9 scheduled 2026-12-19 20:00 via Metricool. **Next: long10 — PL/SQL from zero: your first block** (announced at the end of long9); its IG teaser → next free slot 2026-12-20 20:00.
+5c. ~~long9 — views from zero~~ (announced at the end of long8).
 6. Then continue beginner-first topics as long videos (ideas: NULL logic, CASE, window functions, LIKE & wildcards, INSERT/UPDATE/DELETE basics, views, sequences basics, PL/SQL block basics, cursors, exceptions basics).
 After each video: publish to **both** YouTube and Instagram the same day, so Instagram never falls behind.
 After every 5–6 videos: update this file (status + next), commit, and tell the owner to start a new chat.

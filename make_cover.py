@@ -70,6 +70,7 @@ COVERS = {
     "L1": ("40 MIN\n→ 2 SEC", "SQL tuning, step by step", GREEN),
     "L2": ("52×\nFASTER", "Row-by-row → set-based PL/SQL", YEL),
     "L3": ("PRESS\nENTER", "How Oracle runs a SELECT", CYAN),
+    "L9": ("VIEWS", "Write the query once", PURP),
 }
 
 def cover(n, out):
