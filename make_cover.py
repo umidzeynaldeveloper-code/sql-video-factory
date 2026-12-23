@@ -70,6 +70,7 @@ COVERS = {
     "L1": ("40 MIN\n→ 2 SEC", "SQL tuning, step by step", GREEN),
     "L2": ("52×\nFASTER", "Row-by-row → set-based PL/SQL", YEL),
     "L3": ("PRESS\nENTER", "How Oracle runs a SELECT", CYAN),
+    "AZ1": ("SORĞU\nNİYƏ\nYAVAŞDIR?", "İndeks var, işləmir", RED),
     "L9": ("VIEWS", "Write the query once", PURP),
 }
 
@@ -87,7 +88,7 @@ def cover(n, out):
     # top chip
     if teaser:
         d.rounded_rectangle((190, 300, 890, 390), 45, fill=col)
-        ct(d, 322, "FULL VIDEO ON YOUTUBE", SB(40), BG)
+        ct(d, 322, "AZƏRBAYCANCA SQL" if n.startswith("AZ") else "FULL VIDEO ON YOUTUBE", SB(40), BG)
     else:
         d.rounded_rectangle((300, 300, 780, 390), 45, fill=col)
         ct(d, 318, f"ORACLE  ·  #{n}", SB(48), BG)
