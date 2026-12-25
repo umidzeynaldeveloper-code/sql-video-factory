@@ -84,6 +84,13 @@ COVERS = {
     "AZ12": ("100 MANAT\nHARA\nGETDİ?", "UNION, yoxsa UNION ALL", CYAN),
     "AZ13": ("İNDEKS\nVAR, AMMA…", "Bir cüt dırnaq", GREEN),
     "AZ14": ("ORA-\n01427", "Alt sorğu çox sətir qaytardı", PINK),
+    "AZ15": ("ORA-\n00979", "GROUP BY xətası", RED),
+    "AZ16": ("100,\nYOXSA\n150?", "AVG və NULL", YEL),
+    "AZ17": ("ROLLBACK\nİŞLƏMİR", "TRUNCATE geri qayıtmır", RED),
+    "AZ18": ("XƏTANI\nTAP", "WHERE, yoxsa HAVING?", CYAN),
+    "AZ19": ("6 HARA\nGETDİ?", "Sequence boşluqları", PURP),
+    "AZ20": ("TOP 3 =\nNULL?", "DESC və NULLS LAST", YEL),
+    "AZ21": ("1000 +\nNULL = ?", "NULL ilə hesab", PINK),
     "L9": ("VIEWS", "Write the query once", PURP),
 }
 

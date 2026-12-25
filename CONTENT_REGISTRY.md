@@ -70,6 +70,7 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | long8 | INSERT / UPDATE / DELETE from zero (column lists, NULL/DEFAULT, INSERT…SELECT, ORA-00001/ORA-01400, UPDATE SET/WHERE, SELECT-first habit, DELETE vs TRUNCATE, COMMIT/ROLLBACK visibility, row locks, = NULL trap) | long 16:9 | v2.1.2 | published 2026-12-11 (youtu.be/jkCrMI9_Qe0) | IG teaser scheduled 2026-12-12 20:00 (Metricool) |
 | long9 | Views from zero (saved SELECT, no rows stored, hide joins, hide columns + GRANT, DML through a simple view, ORA-01732, WITH CHECK OPTION / ORA-01402, WITH READ ONLY / ORA-42399, SELECT * expanded at creation, views are not faster → materialized view) | long 16:9 | v2.1.2 | published 2026-12-19 (youtu.be/AEcJ6DzCVP0) | IG teaser L9 scheduled 2026-12-19 20:00 (Metricool) |
 | long10 | PL/SQL from zero: your first block (DECLARE/BEGIN/EXCEPTION/END, SET SERVEROUTPUT ON + /, variables, := vs =, ||, %TYPE, SELECT INTO, ORA-01403 / ORA-01422, EXCEPTION section and the WHEN OTHERS THEN NULL trap, IF/ELSIF/ELSE, FOR loop + cursor FOR loop, where blocks run) | long 16:9 | v2.1.2 | published 2026-12-26 (youtu.be/KpsNyX05YwA), playlist PL/SQL & Advanced SQL | no English IG teaser (IG is Azerbaijani-only now) |
+| long11 | Cursors from zero (SELECT INTO vs many rows, work area + pointer, implicit cursor SQL%ROWCOUNT, DECLARE/OPEN/FETCH/CLOSE, %ROWTYPE, EXIT WHEN %NOTFOUND, last-row-twice bug, 4 attributes, ORA-06511/ORA-01001/ORA-01000, cursor FOR loop, parameters, BULK COLLECT LIMIT, 100-row prefetch) | long 16:9 | v2.1.2 | published 2026-12-26 (youtu.be/gwJnMcYEKAw), playlist PL/SQL & Advanced SQL | no English IG teaser (IG is Azerbaijani-only) |
 | AZ1 | function on an indexed column: TRUNC(date) → date range (Azerbaijani; new angle vs long7 UPPER) | short 9:16, text-led | v2.1.2 | — | scheduled 2026-12-26 20:00 (Metricool) |
 | AZ2 | JOIN fan-out doubles SUM → EXISTS ("find the bug" quiz) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-27 20:00 (Metricool) |
 | AZ3 | NOT IN + NULL returns 0 rows → NOT EXISTS (AZ version of 54) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-28 20:00 (Metricool) |
@@ -84,6 +85,13 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | AZ12 | UNION drops duplicate rows → UNION ALL | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-06 20:00 (Metricool) |
 | AZ13 | implicit conversion on a text column kills the index (+ ORA-01722 risk) → quote the literal | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-07 20:00 (Metricool) |
 | AZ14 | ORA-01427 scalar subquery returns 2 rows → aggregate it | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-08 20:00 (Metricool) |
+| AZ15 | ORA-00979 not a GROUP BY expression → column in GROUP BY or inside an aggregate | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-09 20:00 (Metricool) |
+| AZ16 | AVG ignores NULL: 150 vs 100 → AVG(NVL(bonus,0)) (A/B quiz) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-10 20:00 (Metricool) |
+| AZ17 | TRUNCATE is DDL with an implicit COMMIT → ROLLBACK cannot help (story) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-11 20:00 (Metricool) |
+| AZ18 | aggregate in WHERE → ORA-00934 → HAVING (countdown) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-12 20:00 (Metricool) |
+| AZ19 | sequence gaps (rollback, cache) are normal; not for gapless numbers | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-13 20:00 (Metricool) |
+| AZ20 | ORDER BY … DESC puts NULL first → NULLS LAST | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-14 20:00 (Metricool) |
+| AZ21 | salary + NULL bonus = NULL → NVL (A/B quiz) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-15 20:00 (Metricool) |
 | long1 | Oracle query tuning guide | long 16:9 | v1 | published (youtu.be/4wCKJUGmJkI) | IG teaser L1 scheduled 2026-12-13 20:00 (Metricool) |
 | long2 | row-by-row → set-based PL/SQL (52× faster) | long 16:9 | v1 | published (youtu.be/PsdrJkilqTY) | IG teaser L2 scheduled 2026-12-14 20:00 (Metricool) |
 | long3 | how a SELECT runs (parse → optimize → execute → fetch) | long 16:9 | v2 | published (youtu.be/y4A-vURIPH4) | IG teaser L3 scheduled 2026-12-15 20:00 (Metricool) |
@@ -99,8 +107,9 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | ~~long8~~ | DML → made as long8 | done 2026-12-11 |
 | ~~long9~~ | views → made as long9 | done 2026-12-19 |
 | ~~long10~~ | PL/SQL block → made as long10 | done 2026-12-26 |
-| long11 | Cursors from zero (implicit vs explicit, OPEN/FETCH/CLOSE, %NOTFOUND, cursor FOR loop, parameters, BULK COLLECT teaser) | beginner; announced at the end of long10 |
-| — | exceptions from zero, sequences basics, procedures and functions | beginner |
+| ~~long11~~ | cursors → made as long11 | done 2026-12-26 |
+| long12 | Exceptions from zero (predefined vs user-defined, RAISE, RAISE_APPLICATION_ERROR, SQLCODE/SQLERRM, propagation, WHEN OTHERS + RAISE, error logging) | beginner; announced at the end of long11 |
+| — | procedures and functions, packages, triggers basics, sequences basics | beginner |
 
 ## Production log (v2.1+): one entry per video
 | # | Date | Engine | Res/FPS | Duration | Render time | Peak RAM | TTS | QA | Files | Issues → fixes |
@@ -117,3 +126,5 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | long9 + igteaser L9 | 2026-12-19 | v2.1.2 final | 1920×1080/30 + 1080×1920/30 | 287.8 s + 75.1 s | ~25 min + ~5 min | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.06 LUFS, −1.86 dBTP, 19 SQL blocks ok) | long9_views.mp4, igteaser_long9.mp4, thumbs/long9.jpg, covers/coverL9.jpg, meta/long9.json, meta/igteasers.json L9 | ASR: sentence-initial 'A view' was heard as 'If you' → start with 'The view' / 'So views'; 'id' read as a word → {id\|I D}. Facts checked in Oracle docs: ORA-01402, ORA-42399, ORA-01732, SELECT * expanded at view creation. |
 | long10 | 2026-12-26 | v2.1.2 final | 1920×1080/30 | 270.7 s | ~23 min | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.07 LUFS, −1.91 dBTP, 13 SQL blocks ok) | long10_plsql_block.mp4, thumbs/long10.jpg, meta/long10.json | MANUAL += overdrawn, var; VARCHAR2 → {VARCHAR2\|var char two}; scene alpha before its beat must be 0 (`g.on(k,.2) if g.b>=k else 0`); ASR flags only name quirks (Rauf→Ralph) |
 | AZ8–AZ14 | 2026-12-26 | v2.1.2 final | 1080×1920/30 | 20.9–28.6 s | ~1.5 min each | — | silent (ReadingProvider) | all gates passed | az8…az14_*.mp4, covers/coverAZ8-14.jpg, meta/az.json | `v21/az_set2.py` (+countdown, errbox helpers); a literal `COUNT(*)` in narration loses the `*` (emphasis markup) → say it in words; sfx beat index must exist (AZ13 needed a 2nd line); make_cover has no ORANGE → YEL |
+| long11 | 2026-12-26 | v2.1.2 final | 1920×1080/30 | 296.0 s | 977 s video + 21 s audio | — | Kokoro sid16 0.9 + OOV patch | all gates passed (−14.05 LUFS, −1.77 dBTP, 17 SQL blocks ok) | long11_cursors.mp4, thumbs/long11.jpg, meta/long11.json | first title was 101 chars → YouTube max 100; sentence-initial 'A cursor' heard as 'Ecursor' → 'Cursors can…'; unrevealed cards drawn with alpha 0 still paint a dark patch → `if al <= 0: continue`; `g.only(k, k2, delay)` — the 2nd arg is the END beat, not a delay; `pointer()` helper + `sql_exec(run=)` line cursor for fetch animations |
+| AZ15–AZ21 | 2026-12-26 | v2.1.2 final | 1080×1920/30 | 26.1–32.3 s | ~2 min each | — | silent (ReadingProvider) | all gates passed | az15…az21_*.mp4, covers/coverAZ15-21.jpg, meta/az.json | `v21/az_set3.py`; narration lines must not start with an UPPERCASE SQL word (static check) → start with Çünki/Deməli/Həll; chip(tcol=) needs a colour, not None |
