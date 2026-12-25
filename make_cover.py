@@ -77,6 +77,13 @@ COVERS = {
     "AZ5": ("SON GÜN\nHARADA?", "BETWEEN tələsi", CYAN),
     "AZ6": ("LEFT JOIN\nİŞLƏMİR?", "Səbəb WHERE-dədir", PINK),
     "AZ7": ("MÜSAHİBƏ\nSUALI", "Bəli, yoxsa xeyr?", GREEN),
+    "AZ8": ("5, YOXSA\n3?", "COUNT(*) və NULL", YEL),
+    "AZ9": ("BOŞ MƏTN\nTAPILMIR", "'' = NULL", PURP),
+    "AZ10": ("HESABAT\nÇÖKDÜ", "Sıfıra bölmə: ORA-01476", RED),
+    "AZ11": ("10 NİYƏ\n2-DƏN\nƏVVƏL?", "Mətn sıralaması", YEL),
+    "AZ12": ("100 MANAT\nHARA\nGETDİ?", "UNION, yoxsa UNION ALL", CYAN),
+    "AZ13": ("İNDEKS\nVAR, AMMA…", "Bir cüt dırnaq", GREEN),
+    "AZ14": ("ORA-\n01427", "Alt sorğu çox sətir qaytardı", PINK),
     "L9": ("VIEWS", "Write the query once", PURP),
 }
 

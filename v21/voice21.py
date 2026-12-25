@@ -64,7 +64,8 @@ MANUAL = {"gps": "ʤ ˌ i p ˌ i ˈ ɛ s", "subquery": "s ˈ ʌ b k w ˌ ɪ ɹ i
           "rauf": "ɹ ɑ ˈ u f", "leyla": "l ˈ A l ə", "sara": "s ˈ ɑ ɹ ə", "nigar": "n ˈ i ɡ ɑ ɹ",
           "leed": "l ˈ i d",
           "alina": "ə l ˈ i n ə", "natali": "n ə t ˈ ɑ l i", "wildcard": "w ˈ I l d k ɑ ɹ d",
-          "copied": "k ˈ ɑ p i d", "vip": "v ˌ i ˌ A ˈ p i"}
+          "copied": "k ˈ ɑ p i d", "vip": "v ˌ i ˌ A ˈ p i",
+          "overdrawn": "ˌ O v ə ɹ d ɹ ˈ ɔ n", "var": "v ˈ ɑ ɹ"}
 
 
 def _base():
