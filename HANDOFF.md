@@ -53,7 +53,7 @@ After every 5–6 videos: update this file (status + next), commit, and tell the
 Engine note v2.1.2: `audio.master_2pass` ends with a 4x-oversampled `alimiter` at −2 dBFS (true-peak safety). If only the audio fails QA, remaster from `outLx/mix.wav` and remux with `-c:v copy` instead of re-rendering.
 Engine note v2.1.1: `voice21.KokoroProvider` now writes `/home/claude/tts2/lexicon-extra-en.txt` (derived inflections) — check the render log for `[voice] OOV` and reword or add to `MANUAL` if any word stays unknown.
 
-**AZ test (2026-12-24, owner agreed in chat):** short Azerbaijani reels, one trick per video, 30-40 s, text-led (no narration: Kokoro has no Azerbaijani voice). First one: `v21/az1.py` (TRUNC on an indexed column), QA passed, **not published yet, waiting for the owner's OK**. The English long10 stays next in its own line.
+**AZ test (2026-12-24, owner agreed in chat):** short Azerbaijani reels, one trick per video, 30-40 s, text-led (no narration: Kokoro has no Azerbaijani voice). `v21/az1.py` + `v21/az_set.py` (AZ2–AZ7), captions `meta/az.json`, covers `coverAZn.jpg`. **All 7 scheduled on Instagram via Metricool, 2026-12-26 … 2027-01-01, daily 20:00** (owner asked for all of them 2026-12-25). Next free IG slot: 2027-01-02 20:00. After that, compare their reach with the English reels. The English long10 stays next in its own line.
 
 ## 5. Setup in a fresh workspace
 ```

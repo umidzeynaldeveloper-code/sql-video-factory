@@ -69,7 +69,13 @@ Engine: v1 = `make_videoN.py` + `en/build.py` · v2 = `v2/studio.py` · v2.1 = `
 | long7 | LIKE from zero (% and _, four patterns, case sensitivity, phone-book analogy, INDEX RANGE SCAN vs TABLE ACCESS FULL, UPPER + function-based index, ESCAPE, ORA-01424, NULL, Oracle Text CONTAINS) | long 16:9 | v2.1.2 | published (youtu.be/QDhspOzewZ8) | IG teaser scheduled 2026-12-11 20:00 |
 | long8 | INSERT / UPDATE / DELETE from zero (column lists, NULL/DEFAULT, INSERT…SELECT, ORA-00001/ORA-01400, UPDATE SET/WHERE, SELECT-first habit, DELETE vs TRUNCATE, COMMIT/ROLLBACK visibility, row locks, = NULL trap) | long 16:9 | v2.1.2 | published 2026-12-11 (youtu.be/jkCrMI9_Qe0) | IG teaser scheduled 2026-12-12 20:00 (Metricool) |
 | long9 | Views from zero (saved SELECT, no rows stored, hide joins, hide columns + GRANT, DML through a simple view, ORA-01732, WITH CHECK OPTION / ORA-01402, WITH READ ONLY / ORA-42399, SELECT * expanded at creation, views are not faster → materialized view) | long 16:9 | v2.1.2 | published 2026-12-19 (youtu.be/AEcJ6DzCVP0) | IG teaser L9 scheduled 2026-12-19 20:00 (Metricool) |
-| AZ1 | function on an indexed column: TRUNC(date) → date range (Azerbaijani; new angle vs long7 UPPER) | short 9:16, text-led | v2.1.2 | — | rendered 2026-12-24, not published |
+| AZ1 | function on an indexed column: TRUNC(date) → date range (Azerbaijani; new angle vs long7 UPPER) | short 9:16, text-led | v2.1.2 | — | scheduled 2026-12-26 20:00 (Metricool) |
+| AZ2 | JOIN fan-out doubles SUM → EXISTS ("find the bug" quiz) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-27 20:00 (Metricool) |
+| AZ3 | NOT IN + NULL returns 0 rows → NOT EXISTS (AZ version of 54) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-28 20:00 (Metricool) |
+| AZ4 | DELETE without WHERE → AS OF TIMESTAMP (AZ version of 11) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-29 20:00 (Metricool) |
+| AZ5 | BETWEEN loses the last day of the month (AZ version of 47) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-30 20:00 (Metricool) |
+| AZ6 | LEFT JOIN + WHERE acts as INNER JOIN | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2026-12-31 20:00 (Metricool) |
+| AZ7 | ROWNUM before ORDER BY → FETCH FIRST (interview question, AZ version of 40) | short 9:16, Azerbaijani, text-led | v2.1.2 | — | scheduled 2027-01-01 20:00 (Metricool) |
 | long1 | Oracle query tuning guide | long 16:9 | v1 | published (youtu.be/4wCKJUGmJkI) | IG teaser L1 scheduled 2026-12-13 20:00 (Metricool) |
 | long2 | row-by-row → set-based PL/SQL (52× faster) | long 16:9 | v1 | published (youtu.be/PsdrJkilqTY) | IG teaser L2 scheduled 2026-12-14 20:00 (Metricool) |
 | long3 | how a SELECT runs (parse → optimize → execute → fetch) | long 16:9 | v2 | published (youtu.be/y4A-vURIPH4) | IG teaser L3 scheduled 2026-12-15 20:00 (Metricool) |

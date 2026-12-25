@@ -71,6 +71,12 @@ COVERS = {
     "L2": ("52×\nFASTER", "Row-by-row → set-based PL/SQL", YEL),
     "L3": ("PRESS\nENTER", "How Oracle runs a SELECT", CYAN),
     "AZ1": ("SORĞU\nNİYƏ\nYAVAŞDIR?", "İndeks var, işləmir", RED),
+    "AZ2": ("XƏTANI\nTAP", "100 + 50 = 250?", YEL),
+    "AZ3": ("0 SƏTİR", "Xəta yoxdur. Nəticə də.", PURP),
+    "AZ4": ("WHERE\nUNUDULDU", "Silinəni geri qaytar", RED),
+    "AZ5": ("SON GÜN\nHARADA?", "BETWEEN tələsi", CYAN),
+    "AZ6": ("LEFT JOIN\nİŞLƏMİR?", "Səbəb WHERE-dədir", PINK),
+    "AZ7": ("MÜSAHİBƏ\nSUALI", "Bəli, yoxsa xeyr?", GREEN),
     "L9": ("VIEWS", "Write the query once", PURP),
 }
 
